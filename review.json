@@ -1,0 +1,77 @@
+{
+  "status": "review",
+  "trace": [
+    {
+      "from": "supervisor",
+      "to": "identity",
+      "count": 2
+    },
+    {
+      "from": "supervisor",
+      "to": "capacity",
+      "count": 3
+    },
+    {
+      "from": "reviewer",
+      "to": "human",
+      "count": 2
+    }
+  ],
+  "cards": [
+    {
+      "agent": "identity",
+      "mode": "rules",
+      "attempts": 0,
+      "refs": [
+        "eventloom:auth-64d35011378fb470",
+        "eventloom:auth-a454d416afaa2cc0"
+      ],
+      "priority": "high",
+      "next_check": "Compare the time window with authorized sign-in activity."
+    },
+    {
+      "agent": "capacity",
+      "mode": "rules",
+      "attempts": 0,
+      "refs": [
+        "kernelscope:7b052421155ecb05-cpu-8",
+        "kernelscope:7b052421155ecb05-memory-41",
+        "kernelscope:7b052421155ecb05-cpu-29"
+      ],
+      "priority": "high",
+      "next_check": "Compare the peak with the workload schedule."
+    }
+  ],
+  "evidence": {
+    "eventloom:auth-64d35011378fb470": {
+      "id": "auth-64d35011378fb470",
+      "source": "eventloom",
+      "severity": "high",
+      "summary": "Account 140f72e24cc6 reached 3 denials in 300s at 2026-01-01 09:04:00 UTC. An acceptance followed within the same window."
+    },
+    "eventloom:auth-a454d416afaa2cc0": {
+      "id": "auth-a454d416afaa2cc0",
+      "source": "eventloom",
+      "severity": "medium",
+      "summary": "Account 404fb3b38b98 reached 3 denials in 300s at 2026-01-01 09:07:00 UTC."
+    },
+    "kernelscope:7b052421155ecb05-cpu-8": {
+      "id": "7b052421155ecb05-cpu-8",
+      "source": "kernelscope",
+      "severity": "high",
+      "summary": "CPU above or at 85% for 5 samples. Peak 98%."
+    },
+    "kernelscope:7b052421155ecb05-memory-41": {
+      "id": "7b052421155ecb05-memory-41",
+      "source": "kernelscope",
+      "severity": "high",
+      "summary": "MEMORY above or at 85% for 7 samples. Peak 95%."
+    },
+    "kernelscope:7b052421155ecb05-cpu-29": {
+      "id": "7b052421155ecb05-cpu-29",
+      "source": "kernelscope",
+      "severity": "medium",
+      "summary": "CPU above or at 85% for 3 samples. Peak 92%."
+    }
+  }
+}
